@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hc-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiHc",
+  "ontologySha256": "ea7b844152ee3e71b1df2c62fe88bfee7d5c982f2c71df3d597e32d0e9f0d6f9",
+  "ontologyMetadataSha256": "f4df16839fdf70a30b56ebab71ef1e4af6eba426bdba2c92918d87ce9343c8a8",
+  "sdkTreeSha256": "92d582fc534db53b9c53d04f445ec86d9ed45a4eece940b86f0ed70527079be1",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a5e074e3e5b1ac9c33013d93aa2f73dc3e53654597e1a09b4342e11cc3a2d19d"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "aa239fc6420114f454af973852b6033317e1915290b4ff32d6e8493c5386ed65"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ee3b16d79ad083b3b40fc0953acd6cc3f03e11f7b9bc8fbc596998a48384be45"
+    },
+    {
+      "path": "sdk/ontology/actions/approveMicroTaskHit.ts",
+      "sha256": "f0337bf007d1a9540ae7b365fd06ee53eb8cfc7e4a6c1c7972cb2cb45fe64f1f"
+    },
+    {
+      "path": "sdk/ontology/actions/confirmShiftBooking.ts",
+      "sha256": "d15e56ab375683a2f558129a2560a46906d7e0d59207e60b7f2045d84080bc32"
+    },
+    {
+      "path": "sdk/ontology/actions/runLabourLawCheck.ts",
+      "sha256": "ec3dca1528594b898c5cb41a51e1da944cbd810e17326df88d271832a29cb7b4"
+    },
+    {
+      "path": "sdk/ontology/actions/sendMatrixNotification.ts",
+      "sha256": "9ba791ca3b25443ff0bb6d917ffe0d3e577c9dd1e9c7a2347459ade6ebf4b6fd"
+    },
+    {
+      "path": "sdk/ontology/actions/submitKycApplication.ts",
+      "sha256": "59768102918d8e00bc29be274dcbb444676e04ccdde2fcbb750d2ed2493cf690"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "12744eef2e0808230a8d0006de65084653b4e3e77eeecdb6ff65f087cc4e9e89"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "e546f0aa4668496ae5ed28de9cb7371f2463d9a0c4990ac2cd8268fa8e0347e0"
+    },
+    {
+      "path": "sdk/ontology/objects/KycApplication.ts",
+      "sha256": "b35a5bd7b3c047335522da0b8ffdeea7f2d5acee479841a5b9e3be2a0565df78"
+    },
+    {
+      "path": "sdk/ontology/objects/LabourLawCheck.ts",
+      "sha256": "c965b0bb8269014f7a417a47a6500fe33f098f3388701c6b3f57154b1201c221"
+    },
+    {
+      "path": "sdk/ontology/objects/MatrixNotification.ts",
+      "sha256": "8f280e65224957f54ffb8781ccc98b15130565310ee0efe9be9cefd1e8567c6d"
+    },
+    {
+      "path": "sdk/ontology/objects/MicroTaskHit.ts",
+      "sha256": "896be69b45325303f854c4765f40d3baf9b6042c23f46d9ba22fe83322d9090f"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceProvider.ts",
+      "sha256": "e887660db1a95de00745fcb31c57d5aad66150a2441f53052bf2e2077383247f"
+    },
+    {
+      "path": "sdk/ontology/objects/ShiftBooking.ts",
+      "sha256": "82182cc0ca9e782403d669f662397ccfe8c8827b86de01dedf480dbb2d61a368"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
