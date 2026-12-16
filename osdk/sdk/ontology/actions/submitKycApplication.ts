@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitKycApplication {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    applicantName: {
+      displayName: 'ApplicantName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -28,6 +40,12 @@ export namespace submitKycApplication {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    encryptedPayloadDigest: {
+      displayName: 'EncryptedPayloadDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     entityId: {
       displayName: 'EntityId';
@@ -47,14 +65,20 @@ export namespace submitKycApplication {
       nullable: false;
       type: 'string';
     };
-    isEncrypted: {
-      displayName: 'IsEncrypted';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    reviewOutcome: {
-      displayName: 'ReviewOutcome';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -80,14 +104,20 @@ export namespace submitKycApplication {
   };
 
   /**
-   * Submits an E2E-encrypted KYC application for a service provider's identity verification.
+   * Creates a new E2E-encrypted KYC application record for a service provider.
    */
   export interface Params {
+    readonly applicantName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly documentType: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly encryptedPayloadDigest?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -95,9 +125,11 @@ export namespace submitKycApplication {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEncrypted: ActionParam.PrimitiveType<'boolean'>;
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly reviewOutcome?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly submittedAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,7 +141,7 @@ export namespace submitKycApplication {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submits an E2E-encrypted KYC application for a service provider's identity verification.
+     * Creates a new E2E-encrypted KYC application record for a service provider.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitKycApplication.Params,
@@ -124,20 +156,24 @@ export namespace submitKycApplication {
 }
 
 /**
- * Submits an E2E-encrypted KYC application for a service provider's identity verification.
+ * Creates a new E2E-encrypted KYC application record for a service provider.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} applicantName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} documentType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} [encryptedPayloadDigest]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isEncrypted
- * @param {ActionParam.PrimitiveType<"string">} [reviewOutcome]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} submittedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +181,7 @@ export namespace submitKycApplication {
 export interface submitKycApplication extends ActionDefinition<submitKycApplication.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitKycApplication';
-    description: "Submits an E2E-encrypted KYC application for a service provider's identity verification.";
+    description: 'Creates a new E2E-encrypted KYC application record for a service provider.';
     displayName: 'Submit KYC Application';
     modifiedEntities: {
       KycApplication: {

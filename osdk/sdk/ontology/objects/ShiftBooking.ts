@@ -19,25 +19,35 @@ import type {
 
 export namespace ShiftBooking {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'endTimestamp'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'hourlyRateYen'
-    | 'isLabourLawChecked'
-    | 'shiftDate'
-    | 'status'
+    | 'isConfirmed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'startTimestamp'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'venueName';
 
   export interface Links {
     readonly labourLawChecks: LabourLawCheck.ObjectSet;
-    readonly matrixNotifications: MatrixNotification.ObjectSet;
+    readonly notifications: MatrixNotification.ObjectSet;
     readonly provider: $SingleLinkAccessor<ServiceProvider>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,6 +60,12 @@ export namespace ShiftBooking {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EndTimestamp'
+     */
+    readonly endTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -77,21 +93,27 @@ export namespace ShiftBooking {
     /**
      *   property status: active
      *
-     *   display name: 'IsLabourLawChecked'
+     *   display name: 'IsConfirmed'
      */
-    readonly isLabourLawChecked: $PropType['boolean'] | undefined;
+    readonly isConfirmed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shiftDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartTimestamp'
+     */
+    readonly startTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -104,6 +126,12 @@ export namespace ShiftBooking {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VenueName'
+     */
+    readonly venueName: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -134,7 +162,7 @@ export interface ShiftBooking extends $ObjectTypeDefinition {
     strictProps: ShiftBooking.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ShiftBooking';
-    description: 'A booked gig shift linking a service provider to a demand-side posting, Timee-style.';
+    description: 'A Timee-style gig shift booking linking a service provider to a specific time-slot and venue.';
     displayName: 'Shift Booking';
     icon: {
       type: 'blueprint';
@@ -143,20 +171,26 @@ export interface ShiftBooking extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       labourLawChecks: $ObjectMetadata.Link<LabourLawCheck, true>;
-      matrixNotifications: $ObjectMetadata.Link<MatrixNotification, true>;
+      notifications: $ObjectMetadata.Link<MatrixNotification, true>;
       provider: $ObjectMetadata.Link<ServiceProvider, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -169,6 +203,12 @@ export interface ShiftBooking extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EndTimestamp'
+       */
+      endTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,21 +236,27 @@ export interface ShiftBooking extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsLabourLawChecked'
+       *   display name: 'IsConfirmed'
        */
-      isLabourLawChecked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftDate'
+       *   display name: 'OntologyVerificationState'
        */
-      shiftDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartTimestamp'
+       */
+      startTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,6 +269,12 @@ export interface ShiftBooking extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VenueName'
+       */
+      venueName: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ShiftBooking';
     status: 'ACTIVE';

@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ShiftBooking } from './ShiftBooking.js';
-import type { MicroTaskHit } from './MicroTaskHit.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,20 +17,22 @@ import type {
 
 export namespace MatrixNotification {
   export type PropertyKeys =
-    | 'channelId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isDelivered'
-    | 'messageType'
+    | 'messageBody'
+    | 'ontologyVerificationState'
+    | 'recipientRoom'
+    | 'repositoryAnchorId'
     | 'sentAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly microTaskHit: $SingleLinkAccessor<MicroTaskHit>;
     readonly shiftBooking: $SingleLinkAccessor<ShiftBooking>;
   }
 
@@ -39,9 +40,9 @@ export namespace MatrixNotification {
     /**
      *   property status: active
      *
-     *   display name: 'ChannelId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly channelId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,9 +82,27 @@ export namespace MatrixNotification {
     /**
      *   property status: active
      *
-     *   display name: 'MessageType'
+     *   display name: 'MessageBody'
      */
-    readonly messageType: $PropType['string'] | undefined;
+    readonly messageBody: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RecipientRoom'
+     */
+    readonly recipientRoom: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +151,7 @@ export interface MatrixNotification extends $ObjectTypeDefinition {
     strictProps: MatrixNotification.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MatrixNotification';
-    description: 'A notification event delivered via Matrix protocol to participants of a shift or task.';
+    description: 'A Matrix protocol notification dispatched to a service provider or stakeholder upon a marketplace event.';
     displayName: 'Matrix Notification';
     icon: {
       type: 'blueprint';
@@ -141,13 +160,12 @@ export interface MatrixNotification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      microTaskHit: $ObjectMetadata.Link<MicroTaskHit, false>;
       shiftBooking: $ObjectMetadata.Link<ShiftBooking, false>;
     };
     pluralDisplayName: '';
@@ -157,9 +175,9 @@ export interface MatrixNotification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ChannelId'
+       *   display name: 'CanonicalTargetId'
        */
-      channelId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,9 +217,27 @@ export interface MatrixNotification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MessageType'
+       *   display name: 'MessageBody'
        */
-      messageType: $PropertyDef<'string', 'nullable', 'single'>;
+      messageBody: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RecipientRoom'
+       */
+      recipientRoom: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

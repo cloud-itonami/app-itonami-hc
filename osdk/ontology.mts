@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,96 +34,118 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-hc under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objShiftBooking = defineObject({
-  apiName: "ShiftBooking",
-  displayName: "Shift Booking",
-  pluralDisplayName: "Shift Bookings",
-  description: "A booked gig shift linking a service provider to a demand-side posting, Timee-style.",
+export const objKycApplication = defineObject({
+  apiName: "KycApplication",
+  displayName: "KYC Application",
+  pluralDisplayName: "KYC Applications",
+  description: "E2E-encrypted Know-Your-Customer application submitted by a service provider to onboard onto the marketplace.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    shiftDate: ts(),
-    hourlyRateYen: dbl(),
-    status: str(),
-    isLabourLawChecked: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objMicroTaskHit = defineObject({
-  apiName: "MicroTaskHit",
-  displayName: "Micro-Task HIT",
-  pluralDisplayName: "Micro-Task HITs",
-  description: "A single micro-task HIT (Human Intelligence Task) in the MTurk-style marketplace.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    taskTitle: str(),
-    rewardYen: dbl(),
-    deadline: ts(),
+    applicantName: str(),
+    documentType: str(),
+    submittedAt: ts(),
     isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    encryptedPayloadDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,43 +155,77 @@ export const objServiceProvider = defineObject({
   apiName: "ServiceProvider",
   displayName: "Service Provider",
   pluralDisplayName: "Service Providers",
-  description: "An individual or entity offering labour services on the marketplace.",
+  description: "Registered gig worker or micro-task executor eligible to accept shifts and HITs on the marketplace.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     displayName: str(),
-    kycStatus: str(),
-    registrationDate: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    ratingScore: dbl(),
+    isVerified: bool(),
+    registeredAt: ts(),
+    labourLawCompliant: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objKycApplication = defineObject({
-  apiName: "KycApplication",
-  displayName: "KYC Application",
-  pluralDisplayName: "KYC Applications",
-  description: "An E2E-encrypted know-your-customer application submitted by a service provider.",
+export const objShiftBooking = defineObject({
+  apiName: "ShiftBooking",
+  displayName: "Shift Booking",
+  pluralDisplayName: "Shift Bookings",
+  description: "A Timee-style gig shift booking linking a service provider to a specific time-slot and venue.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    submittedAt: ts(),
-    documentType: str(),
-    isEncrypted: bool(),
-    reviewOutcome: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    venueName: str(),
+    startTimestamp: ts(),
+    endTimestamp: ts(),
+    hourlyRateYen: dbl(),
+    isConfirmed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objMicroTaskHit = defineObject({
+  apiName: "MicroTaskHit",
+  displayName: "Micro-Task HIT",
+  pluralDisplayName: "Micro-Task HITs",
+  description: "An MTurk-style Human Intelligence Task (HIT) posted for completion by service providers.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    taskTitle: str(),
+    rewardAmountYen: dbl(),
+    postedAt: ts(),
+    isCompleted: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -176,20 +235,23 @@ export const objLabourLawCheck = defineObject({
   apiName: "LabourLawCheck",
   displayName: "Labour Law Check",
   pluralDisplayName: "Labour Law Checks",
-  description: "A compliance check record verifying Japanese labour-law requirements for a shift or task.",
+  description: "A Japanese labour-law compliance evaluation run against a service provider or shift booking.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    checkTimestamp: ts(),
-    violationsCount: int(),
+    checkType: str(),
+    runAt: ts(),
     isCompliant: bool(),
-    regulationCode: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    violationCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -199,50 +261,30 @@ export const objMatrixNotification = defineObject({
   apiName: "MatrixNotification",
   displayName: "Matrix Notification",
   pluralDisplayName: "Matrix Notifications",
-  description: "A notification event delivered via Matrix protocol to participants of a shift or task.",
+  description: "A Matrix protocol notification dispatched to a service provider or stakeholder upon a marketplace event.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    recipientRoom: str(),
+    messageBody: str(),
     sentAt: ts(),
-    channelId: str(),
-    messageType: str(),
     isDelivered: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkProviderShiftBookings = defineLink({
-  apiName: "providerShiftBookings",
-  one: {
-    object: objServiceProvider,
-    metadata: {
-      apiName: "shiftBookings",
-      displayName: "shiftBookings",
-      pluralDisplayName: "shiftBookings",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objShiftBooking,
-    metadata: {
-      apiName: "provider",
-      displayName: "provider",
-      pluralDisplayName: "provider",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkProviderKycApplications = defineLink({
-  apiName: "providerKycApplications",
+export const linkHasKycApplication = defineLink({
+  apiName: "hasKycApplication",
   one: {
     object: objServiceProvider,
     metadata: {
@@ -264,8 +306,54 @@ export const linkProviderKycApplications = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkShiftLabourLawChecks = defineLink({
-  apiName: "shiftLabourLawChecks",
+export const linkBookedShift = defineLink({
+  apiName: "bookedShift",
+  one: {
+    object: objServiceProvider,
+    metadata: {
+      apiName: "shiftBookings",
+      displayName: "shiftBookings",
+      pluralDisplayName: "shiftBookings",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objShiftBooking,
+    metadata: {
+      apiName: "provider",
+      displayName: "provider",
+      pluralDisplayName: "provider",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkCompletedHit = defineLink({
+  apiName: "completedHit",
+  one: {
+    object: objServiceProvider,
+    metadata: {
+      apiName: "completedHits",
+      displayName: "completedHits",
+      pluralDisplayName: "completedHits",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMicroTaskHit,
+    metadata: {
+      apiName: "provider",
+      displayName: "provider",
+      pluralDisplayName: "provider",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSubjectOfCheck = defineLink({
+  apiName: "subjectOfCheck",
   one: {
     object: objShiftBooking,
     metadata: {
@@ -287,14 +375,14 @@ export const linkShiftLabourLawChecks = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkShiftMatrixNotifications = defineLink({
-  apiName: "shiftMatrixNotifications",
+export const linkNotifiesProvider = defineLink({
+  apiName: "notifiesProvider",
   one: {
     object: objShiftBooking,
     metadata: {
-      apiName: "matrixNotifications",
-      displayName: "matrixNotifications",
-      pluralDisplayName: "matrixNotifications",
+      apiName: "notifications",
+      displayName: "notifications",
+      pluralDisplayName: "notifications",
       visibility: "NORMAL",
     },
   },
@@ -310,78 +398,82 @@ export const linkShiftMatrixNotifications = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkMicroTaskMatrixNotifications = defineLink({
-  apiName: "microTaskMatrixNotifications",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "hcGigMarketplaceToRepositoryAnchor",
   one: {
-    object: objMicroTaskHit,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "matrixNotifications",
-      displayName: "matrixNotifications",
-      pluralDisplayName: "matrixNotifications",
+      apiName: "hcGigMarketplaceGovernedRecords",
+      displayName: "hcGigMarketplaceGovernedRecords",
+      pluralDisplayName: "hcGigMarketplaceGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objMatrixNotification,
+    object: objKycApplication,
     metadata: {
-      apiName: "microTaskHit",
-      displayName: "microTaskHit",
-      pluralDisplayName: "microTaskHit",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const actionConfirmShiftBooking = defineCreateObjectAction({
-  objectType: objShiftBooking,
-  apiName: "confirm-shift-booking",
-  displayName: "Confirm Shift Booking",
-  description: "Confirms a pending shift booking and triggers labour-law compliance verification.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    shiftDate: reqTs(),
-    hourlyRateYen: reqDbl(),
-    status: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkToCanonicalParent = defineLink({
+  apiName: "hcGigMarketplaceToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "hcGigMarketplaceDomainItems",
+      displayName: "hcGigMarketplaceDomainItems",
+      pluralDisplayName: "hcGigMarketplaceDomainItems",
+      visibility: "NORMAL",
+    },
   },
-});
-
-export const actionApproveMicroTaskHit = defineCreateObjectAction({
-  objectType: objMicroTaskHit,
-  apiName: "approve-micro-task-hit",
-  displayName: "Approve Micro-Task HIT",
-  description: "Approves a submitted micro-task HIT and releases compensation to the provider.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    taskTitle: reqStr(),
-    rewardYen: reqDbl(),
-    deadline: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+  toMany: {
+    object: objKycApplication,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
   },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionSubmitKycApplication = defineCreateObjectAction({
   objectType: objKycApplication,
   apiName: "submit-kyc-application",
   displayName: "Submit KYC Application",
-  description: "Submits an E2E-encrypted KYC application for a service provider's identity verification.",
+  description: "Creates a new E2E-encrypted KYC application record for a service provider.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    submittedAt: reqTs(),
+    applicantName: reqStr(),
     documentType: reqStr(),
-    isEncrypted: reqBool(),
+    submittedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionConfirmShiftBooking = defineCreateObjectAction({
+  objectType: objShiftBooking,
+  apiName: "confirm-shift-booking",
+  displayName: "Confirm Shift Booking",
+  description: "Marks a shift booking as confirmed and triggers a Matrix notification to the provider.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    venueName: reqStr(),
+    startTimestamp: reqTs(),
+    endTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -394,12 +486,12 @@ export const actionRunLabourLawCheck = defineCreateObjectAction({
   objectType: objLabourLawCheck,
   apiName: "run-labour-law-check",
   displayName: "Run Labour Law Check",
-  description: "Executes a Japanese labour-law compliance check against a shift booking or micro-task.",
+  description: "Executes a Japanese labour-law compliance evaluation against a shift booking or provider.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    checkTimestamp: reqTs(),
-    violationsCount: reqInt(),
+    checkType: reqStr(),
+    runAt: reqTs(),
     isCompliant: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -413,13 +505,32 @@ export const actionSendMatrixNotification = defineCreateObjectAction({
   objectType: objMatrixNotification,
   apiName: "send-matrix-notification",
   displayName: "Send Matrix Notification",
-  description: "Dispatches a notification event to the relevant Matrix channel for a shift or task.",
+  description: "Dispatches a Matrix protocol notification to a provider's room upon a marketplace event.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    recipientRoom: reqStr(),
+    messageBody: reqStr(),
     sentAt: reqTs(),
-    channelId: reqStr(),
-    messageType: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionApproveMicroTaskHit = defineCreateObjectAction({
+  objectType: objMicroTaskHit,
+  apiName: "approve-micro-task-hit",
+  displayName: "Approve Micro-Task HIT",
+  description: "Approves a completed micro-task HIT and releases the reward to the provider.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    taskTitle: reqStr(),
+    rewardAmountYen: reqDbl(),
+    postedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

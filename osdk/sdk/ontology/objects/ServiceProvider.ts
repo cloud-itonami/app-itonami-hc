@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ShiftBooking } from './ShiftBooking.js';
 import type { KycApplication } from './KycApplication.js';
+import type { ShiftBooking } from './ShiftBooking.js';
+import type { MicroTaskHit } from './MicroTaskHit.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +19,35 @@ import type {
 
 export namespace ServiceProvider {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'displayName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'kycStatus'
-    | 'registrationDate'
+    | 'isVerified'
+    | 'labourLawCompliant'
+    | 'ontologyVerificationState'
+    | 'ratingScore'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly completedHits: MicroTaskHit.ObjectSet;
     readonly kycApplications: KycApplication.ObjectSet;
     readonly shiftBookings: ShiftBooking.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +87,39 @@ export namespace ServiceProvider {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsVerified'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KycStatus'
+     *   display name: 'LabourLawCompliant'
      */
-    readonly kycStatus: $PropType['string'] | undefined;
+    readonly labourLawCompliant: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RatingScore'
+     */
+    readonly ratingScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +162,7 @@ export interface ServiceProvider extends $ObjectTypeDefinition {
     strictProps: ServiceProvider.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ServiceProvider';
-    description: 'An individual or entity offering labour services on the marketplace.';
+    description: 'Registered gig worker or micro-task executor eligible to accept shifts and HITs on the marketplace.';
     displayName: 'Service Provider';
     icon: {
       type: 'blueprint';
@@ -141,12 +171,13 @@ export interface ServiceProvider extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      completedHits: $ObjectMetadata.Link<MicroTaskHit, true>;
       kycApplications: $ObjectMetadata.Link<KycApplication, true>;
       shiftBookings: $ObjectMetadata.Link<ShiftBooking, true>;
     };
@@ -154,6 +185,12 @@ export interface ServiceProvider extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +230,39 @@ export interface ServiceProvider extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsVerified'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KycStatus'
+       *   display name: 'LabourLawCompliant'
        */
-      kycStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      labourLawCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'OntologyVerificationState'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RatingScore'
+       */
+      ratingScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

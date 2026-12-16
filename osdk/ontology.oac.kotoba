@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-hc")
   (:iri-base "https://itonami.cloud/ns/hc-gig-marketplace#")
-
-  (class :hc-gig-marketplace/ShiftBooking
-    (:extends [:kotoba/Resource])
-    (:implements [:hc-gig-marketplace/DomainGovernedArtifact])
-    (:primary-key :hc-gig-marketplace/entityId)
-    (:required [:hc-gig-marketplace/entityId :hc-gig-marketplace/shiftDate :hc-gig-marketplace/hourlyRateYen :hc-gig-marketplace/status :hc-gig-marketplace/isLabourLawChecked])
-    (:invariant "A ShiftBooking cannot transition to confirmed unless its associated LabourLawCheck.isCompliant is true.")
-    (:meaning "Governs the lifecycle of a gig shift from booking to completion with labour-law gates."))
-
-  (class :hc-gig-marketplace/MicroTaskHit
-    (:extends [:kotoba/Resource])
-    (:implements [:hc-gig-marketplace/DomainGovernedArtifact])
-    (:primary-key :hc-gig-marketplace/entityId)
-    (:required [:hc-gig-marketplace/entityId :hc-gig-marketplace/taskTitle :hc-gig-marketplace/rewardYen :hc-gig-marketplace/deadline :hc-gig-marketplace/isApproved])
-    (:invariant "ServiceProvider.kycStatus must equal 'verified' before any ShiftBooking or MicroTaskHit can be assigned.")
-    (:meaning "Enforces that no ServiceProvider can accept shifts or tasks without a verified KYC application."))
-
-  (class :hc-gig-marketplace/ServiceProvider
-    (:extends [:kotoba/Resource])
-    (:implements [:hc-gig-marketplace/DomainGovernedArtifact])
-    (:primary-key :hc-gig-marketplace/entityId)
-    (:required [:hc-gig-marketplace/entityId :hc-gig-marketplace/displayName :hc-gig-marketplace/kycStatus :hc-gig-marketplace/registrationDate :hc-gig-marketplace/isActive])
-    (:invariant "Every confirmed ShiftBooking and approved MicroTaskHit must have at least one MatrixNotification with isDelivered equal to true.")
-    (:meaning "Ensures all state transitions on ShiftBooking and MicroTaskHit produce a MatrixNotification."))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :hc-gig-marketplace/KycApplication
     (:extends [:kotoba/Resource])
-    (:implements [:hc-gig-marketplace/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :hc-gig-marketplace/entityId)
-    (:required [:hc-gig-marketplace/entityId :hc-gig-marketplace/submittedAt :hc-gig-marketplace/documentType :hc-gig-marketplace/isEncrypted :hc-gig-marketplace/reviewOutcome])
-    (:invariant "MicroTaskHit.rewardYen must be greater than zero and cannot be released unless isApproved is true.")
-    (:meaning "Holds compensation for a MicroTaskHit until requester approval."))
+    (:required [:hc-gig-marketplace/entityId :hc-gig-marketplace/applicantName :hc-gig-marketplace/documentType :hc-gig-marketplace/submittedAt :hc-gig-marketplace/isApproved :hc-gig-marketplace/encryptedPayloadDigest])
+    (:invariant "A KycApplicationRecord must carry a non-empty encryptedPayloadDigest and cannot be approved without a passing LabourLawCheck.")
+    (:meaning "governed-artifact"))
+
+  (class :hc-gig-marketplace/ServiceProvider
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hc-gig-marketplace/entityId)
+    (:required [:hc-gig-marketplace/entityId :hc-gig-marketplace/displayName :hc-gig-marketplace/ratingScore :hc-gig-marketplace/isVerified :hc-gig-marketplace/registeredAt :hc-gig-marketplace/labourLawCompliant])
+    (:invariant "A ServiceProviderProfile must have isVerified=true before accepting any ShiftBooking or MicroTaskHit.")
+    (:meaning "entity"))
+
+  (class :hc-gig-marketplace/ShiftBooking
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hc-gig-marketplace/entityId)
+    (:required [:hc-gig-marketplace/entityId :hc-gig-marketplace/venueName :hc-gig-marketplace/startTimestamp :hc-gig-marketplace/endTimestamp :hc-gig-marketplace/hourlyRateYen :hc-gig-marketplace/isConfirmed])
+    (:invariant "A ShiftBookingRecord cannot be confirmed unless its associated LabourLawCheck reports isCompliant=true.")
+    (:meaning "governed-artifact"))
+
+  (class :hc-gig-marketplace/MicroTaskHit
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :hc-gig-marketplace/entityId)
+    (:required [:hc-gig-marketplace/entityId :hc-gig-marketplace/taskTitle :hc-gig-marketplace/rewardAmountYen :hc-gig-marketplace/postedAt :hc-gig-marketplace/isCompleted])
+    (:invariant "A MicroTaskHitRecord must have a valid validationDigest before transitioning from posted to completed state.")
+    (:meaning "governed-artifact"))
 
   (class :hc-gig-marketplace/LabourLawCheck
     (:extends [:kotoba/Resource])
-    (:implements [:hc-gig-marketplace/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :hc-gig-marketplace/entityId)
-    (:required [:hc-gig-marketplace/entityId :hc-gig-marketplace/checkTimestamp :hc-gig-marketplace/violationsCount :hc-gig-marketplace/isCompliant :hc-gig-marketplace/regulationCode])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A compliance check record verifying Japanese labour-law requirements for a shift or task."))
+    (:required [:hc-gig-marketplace/entityId :hc-gig-marketplace/checkType :hc-gig-marketplace/runAt :hc-gig-marketplace/isCompliant :hc-gig-marketplace/violationCount])
+    (:invariant "A LabourLawCheckResult must have runAt set and violationCount >= 0; isCompliant is true only when violationCount equals zero.")
+    (:meaning "evaluation"))
 
   (class :hc-gig-marketplace/MatrixNotification
     (:extends [:kotoba/Resource])
-    (:implements [:hc-gig-marketplace/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :hc-gig-marketplace/entityId)
-    (:required [:hc-gig-marketplace/entityId :hc-gig-marketplace/sentAt :hc-gig-marketplace/channelId :hc-gig-marketplace/messageType :hc-gig-marketplace/isDelivered])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A notification event delivered via Matrix protocol to participants of a shift or task."))
+    (:required [:hc-gig-marketplace/entityId :hc-gig-marketplace/recipientRoom :hc-gig-marketplace/messageBody :hc-gig-marketplace/sentAt :hc-gig-marketplace/isDelivered])
+    (:invariant "A MatrixNotificationRecord must have a non-empty recipientRoom and sentAt timestamp before isDelivered can be set to true.")
+    (:meaning "outbound-event"))
 
-  (relation :hc-gig-marketplace/providerShiftBookings
-    (:from :hc-gig-marketplace/ServiceProvider)
-    (:to :hc-gig-marketplace/ShiftBooking)
-    (:foreign-key :hc-gig-marketplace/entityId))
-
-  (relation :hc-gig-marketplace/providerKycApplications
+  (relation :hc-gig-marketplace/hasKycApplication
     (:from :hc-gig-marketplace/ServiceProvider)
     (:to :hc-gig-marketplace/KycApplication)
     (:foreign-key :hc-gig-marketplace/entityId))
 
-  (relation :hc-gig-marketplace/shiftLabourLawChecks
+  (relation :hc-gig-marketplace/bookedShift
+    (:from :hc-gig-marketplace/ServiceProvider)
+    (:to :hc-gig-marketplace/ShiftBooking)
+    (:foreign-key :hc-gig-marketplace/entityId))
+
+  (relation :hc-gig-marketplace/completedHit
+    (:from :hc-gig-marketplace/ServiceProvider)
+    (:to :hc-gig-marketplace/MicroTaskHit)
+    (:foreign-key :hc-gig-marketplace/entityId))
+
+  (relation :hc-gig-marketplace/subjectOfCheck
     (:from :hc-gig-marketplace/ShiftBooking)
     (:to :hc-gig-marketplace/LabourLawCheck)
     (:foreign-key :hc-gig-marketplace/entityId))
 
-  (relation :hc-gig-marketplace/shiftMatrixNotifications
+  (relation :hc-gig-marketplace/notifiesProvider
     (:from :hc-gig-marketplace/ShiftBooking)
     (:to :hc-gig-marketplace/MatrixNotification)
     (:foreign-key :hc-gig-marketplace/entityId))
 
-  (relation :hc-gig-marketplace/microTaskMatrixNotifications
-    (:from :hc-gig-marketplace/MicroTaskHit)
-    (:to :hc-gig-marketplace/MatrixNotification)
-    (:foreign-key :hc-gig-marketplace/entityId))
+  (cross-relation :hc-gig-marketplace/hcGigMarketplaceToRepositoryAnchor
+    (:from :hc-gig-marketplace/KycApplication)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :hc-gig-marketplace/repositoryAnchorId))
 
-  (action :hc-gig-marketplace/confirm-shift-booking
-    (:target :hc-gig-marketplace/ShiftBooking)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Confirms a pending shift booking and triggers labour-law compliance verification."))
-
-  (action :hc-gig-marketplace/approve-micro-task-hit
-    (:target :hc-gig-marketplace/MicroTaskHit)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Approves a submitted micro-task HIT and releases compensation to the provider."))
+  (cross-relation :hc-gig-marketplace/hcGigMarketplaceToCanonicalParent
+    (:from :hc-gig-marketplace/KycApplication)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :hc-gig-marketplace/canonicalTargetId))
 
   (action :hc-gig-marketplace/submit-kyc-application
     (:target :hc-gig-marketplace/KycApplication)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Submits an E2E-encrypted KYC application for a service provider's identity verification."))
+    (:meaning "Creates a new E2E-encrypted KYC application record for a service provider."))
+
+  (action :hc-gig-marketplace/confirm-shift-booking
+    (:target :hc-gig-marketplace/ShiftBooking)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a shift booking as confirmed and triggers a Matrix notification to the provider."))
 
   (action :hc-gig-marketplace/run-labour-law-check
     (:target :hc-gig-marketplace/LabourLawCheck)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Executes a Japanese labour-law compliance check against a shift booking or micro-task."))
+    (:meaning "Executes a Japanese labour-law compliance evaluation against a shift booking or provider."))
 
   (action :hc-gig-marketplace/send-matrix-notification
     (:target :hc-gig-marketplace/MatrixNotification)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Dispatches a notification event to the relevant Matrix channel for a shift or task."))
+    (:meaning "Dispatches a Matrix protocol notification to a provider's room upon a marketplace event."))
+
+  (action :hc-gig-marketplace/approve-micro-task-hit
+    (:target :hc-gig-marketplace/MicroTaskHit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a completed micro-task HIT and releases the reward to the provider."))
 
 )
