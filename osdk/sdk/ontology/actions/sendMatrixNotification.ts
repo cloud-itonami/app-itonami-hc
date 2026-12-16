@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace sendMatrixNotification {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    channelId: {
-      displayName: 'ChannelId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,10 +53,28 @@ export namespace sendMatrixNotification {
       nullable: true;
       type: 'boolean';
     };
-    messageType: {
-      displayName: 'MessageType';
+    messageBody: {
+      displayName: 'MessageBody';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    recipientRoom: {
+      displayName: 'RecipientRoom';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     sentAt: {
@@ -80,10 +98,10 @@ export namespace sendMatrixNotification {
   };
 
   /**
-   * Dispatches a notification event to the relevant Matrix channel for a shift or task.
+   * Dispatches a Matrix protocol notification to a provider's room upon a marketplace event.
    */
   export interface Params {
-    readonly channelId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,7 +115,13 @@ export namespace sendMatrixNotification {
 
     readonly isDelivered?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly messageType: ActionParam.PrimitiveType<'string'>;
+    readonly messageBody: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly recipientRoom: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sentAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,7 +133,7 @@ export namespace sendMatrixNotification {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Dispatches a notification event to the relevant Matrix channel for a shift or task.
+     * Dispatches a Matrix protocol notification to a provider's room upon a marketplace event.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: sendMatrixNotification.Params,
@@ -124,20 +148,23 @@ export namespace sendMatrixNotification {
 }
 
 /**
- * Dispatches a notification event to the relevant Matrix channel for a shift or task.
+ * Dispatches a Matrix protocol notification to a provider's room upon a marketplace event.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} channelId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isDelivered]
- * @param {ActionParam.PrimitiveType<"string">} messageType
+ * @param {ActionParam.PrimitiveType<"string">} messageBody
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} recipientRoom
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} sentAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +172,7 @@ export namespace sendMatrixNotification {
 export interface sendMatrixNotification extends ActionDefinition<sendMatrixNotification.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'sendMatrixNotification';
-    description: 'Dispatches a notification event to the relevant Matrix channel for a shift or task.';
+    description: "Dispatches a Matrix protocol notification to a provider's room upon a marketplace event.";
     displayName: 'Send Matrix Notification';
     modifiedEntities: {
       MatrixNotification: {

@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ServiceProvider } from './ServiceProvider.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +19,41 @@ import type {
 
 export namespace KycApplication {
   export type PropertyKeys =
+    | 'applicantName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'documentType'
     | 'egressPermitted'
+    | 'encryptedPayloadDigest'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEncrypted'
-    | 'reviewOutcome'
+    | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly provider: $SingleLinkAccessor<ServiceProvider>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApplicantName'
+     */
+    readonly applicantName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,6 +75,12 @@ export namespace KycApplication {
     /**
      *   property status: active
      *
+     *   display name: 'EncryptedPayloadDigest'
+     */
+    readonly encryptedPayloadDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
@@ -73,15 +99,21 @@ export namespace KycApplication {
     /**
      *   property status: active
      *
-     *   display name: 'IsEncrypted'
+     *   display name: 'IsApproved'
      */
-    readonly isEncrypted: $PropType['boolean'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewOutcome'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reviewOutcome: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +162,7 @@ export interface KycApplication extends $ObjectTypeDefinition {
     strictProps: KycApplication.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KycApplication';
-    description: 'An E2E-encrypted know-your-customer application submitted by a service provider.';
+    description: 'E2E-encrypted Know-Your-Customer application submitted by a service provider to onboard onto the marketplace.';
     displayName: 'KYC Application';
     icon: {
       type: 'blueprint';
@@ -139,18 +171,32 @@ export interface KycApplication extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       provider: $ObjectMetadata.Link<ServiceProvider, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApplicantName'
+       */
+      applicantName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,6 +218,12 @@ export interface KycApplication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EncryptedPayloadDigest'
+       */
+      encryptedPayloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -190,15 +242,21 @@ export interface KycApplication extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEncrypted'
+       *   display name: 'IsApproved'
        */
-      isEncrypted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewOutcome'
+       *   display name: 'OntologyVerificationState'
        */
-      reviewOutcome: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

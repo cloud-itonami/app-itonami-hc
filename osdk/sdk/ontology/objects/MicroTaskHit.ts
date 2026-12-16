@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MatrixNotification } from './MatrixNotification.js';
+import type { ServiceProvider } from './ServiceProvider.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +17,38 @@ import type {
 
 export namespace MicroTaskHit {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deadline'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'rewardYen'
+    | 'isCompleted'
+    | 'ontologyVerificationState'
+    | 'postedAt'
+    | 'repositoryAnchorId'
+    | 'rewardAmountYen'
     | 'taskTitle'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly matrixNotifications: MatrixNotification.ObjectSet;
+    readonly provider: $SingleLinkAccessor<ServiceProvider>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Deadline'
+     *   display name: 'CreatedAt'
      */
-    readonly deadline: $PropType['timestamp'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +76,33 @@ export namespace MicroTaskHit {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'IsCompleted'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly isCompleted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RewardYen'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly rewardYen: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PostedAt'
+     */
+    readonly postedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RewardAmountYen'
+     */
+    readonly rewardAmountYen: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface MicroTaskHit extends $ObjectTypeDefinition {
     strictProps: MicroTaskHit.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MicroTaskHit';
-    description: 'A single micro-task HIT (Human Intelligence Task) in the MTurk-style marketplace.';
+    description: 'An MTurk-style Human Intelligence Task (HIT) posted for completion by service providers.';
     displayName: 'Micro-Task HIT';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface MicroTaskHit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      matrixNotifications: $ObjectMetadata.Link<MatrixNotification, true>;
+      provider: $ObjectMetadata.Link<ServiceProvider, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +175,15 @@ export interface MicroTaskHit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Deadline'
+       *   display name: 'CreatedAt'
        */
-      deadline: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +211,33 @@ export interface MicroTaskHit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'IsCompleted'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RewardYen'
+       *   display name: 'OntologyVerificationState'
        */
-      rewardYen: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PostedAt'
+       */
+      postedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RewardAmountYen'
+       */
+      rewardAmountYen: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

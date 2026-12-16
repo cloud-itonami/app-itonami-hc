@@ -17,17 +17,20 @@ import type {
 
 export namespace LabourLawCheck {
   export type PropertyKeys =
-    | 'checkTimestamp'
+    | 'canonicalTargetId'
+    | 'checkType'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isCompliant'
-    | 'regulationCode'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'runAt'
     | 'updatedAt'
     | 'validationDigest'
-    | 'violationsCount';
+    | 'violationCount';
 
   export interface Links {
     readonly shiftBooking: $SingleLinkAccessor<ShiftBooking>;
@@ -37,9 +40,15 @@ export namespace LabourLawCheck {
     /**
      *   property status: active
      *
-     *   display name: 'CheckTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CheckType'
+     */
+    readonly checkType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +88,21 @@ export namespace LabourLawCheck {
     /**
      *   property status: active
      *
-     *   display name: 'RegulationCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly regulationCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RunAt'
+     */
+    readonly runAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -97,9 +118,9 @@ export namespace LabourLawCheck {
     /**
      *   property status: active
      *
-     *   display name: 'ViolationsCount'
+     *   display name: 'ViolationCount'
      */
-    readonly violationsCount: $PropType['integer'] | undefined;
+    readonly violationCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +151,7 @@ export interface LabourLawCheck extends $ObjectTypeDefinition {
     strictProps: LabourLawCheck.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LabourLawCheck';
-    description: 'A compliance check record verifying Japanese labour-law requirements for a shift or task.';
+    description: 'A Japanese labour-law compliance evaluation run against a service provider or shift booking.';
     displayName: 'Labour Law Check';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface LabourLawCheck extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       shiftBooking: $ObjectMetadata.Link<ShiftBooking, false>;
@@ -154,9 +175,15 @@ export interface LabourLawCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CheckTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      checkTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CheckType'
+       */
+      checkType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +223,21 @@ export interface LabourLawCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RegulationCode'
+       *   display name: 'OntologyVerificationState'
        */
-      regulationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RunAt'
+       */
+      runAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,9 +253,9 @@ export interface LabourLawCheck extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ViolationsCount'
+       *   display name: 'ViolationCount'
        */
-      violationsCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      violationCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.LabourLawCheck';
     status: 'ACTIVE';

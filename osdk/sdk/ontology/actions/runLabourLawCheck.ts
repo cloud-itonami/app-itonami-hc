@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runLabourLawCheck {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    checkTimestamp: {
-      displayName: 'CheckTimestamp';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    checkType: {
+      displayName: 'CheckType';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,11 +59,23 @@ export namespace runLabourLawCheck {
       nullable: false;
       type: 'boolean';
     };
-    regulationCode: {
-      displayName: 'RegulationCode';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    runAt: {
+      displayName: 'RunAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -71,19 +89,21 @@ export namespace runLabourLawCheck {
       nullable: false;
       type: 'string';
     };
-    violationsCount: {
-      displayName: 'ViolationsCount';
+    violationCount: {
+      displayName: 'ViolationCount';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
   };
 
   /**
-   * Executes a Japanese labour-law compliance check against a shift booking or micro-task.
+   * Executes a Japanese labour-law compliance evaluation against a shift booking or provider.
    */
   export interface Params {
-    readonly checkTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly checkType: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,19 +117,23 @@ export namespace runLabourLawCheck {
 
     readonly isCompliant: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly regulationCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly runAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly violationsCount: ActionParam.PrimitiveType<'integer'>;
+    readonly violationCount?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Executes a Japanese labour-law compliance check against a shift booking or micro-task.
+     * Executes a Japanese labour-law compliance evaluation against a shift booking or provider.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runLabourLawCheck.Params,
@@ -124,28 +148,31 @@ export namespace runLabourLawCheck {
 }
 
 /**
- * Executes a Japanese labour-law compliance check against a shift booking or micro-task.
+ * Executes a Japanese labour-law compliance evaluation against a shift booking or provider.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} checkTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} checkType
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isCompliant
- * @param {ActionParam.PrimitiveType<"string">} [regulationCode]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} runAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} violationsCount
+ * @param {ActionParam.PrimitiveType<"integer">} [violationCount]
  */
 export interface runLabourLawCheck extends ActionDefinition<runLabourLawCheck.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runLabourLawCheck';
-    description: 'Executes a Japanese labour-law compliance check against a shift booking or micro-task.';
+    description: 'Executes a Japanese labour-law compliance evaluation against a shift booking or provider.';
     displayName: 'Run Labour Law Check';
     modifiedEntities: {
       LabourLawCheck: {

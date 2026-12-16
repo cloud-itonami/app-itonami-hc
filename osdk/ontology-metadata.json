@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-micro-task-hit": {
       "apiName": "approve-micro-task-hit",
-      "description": "Approves a submitted micro-task HIT and releases compensation to the provider.",
+      "description": "Approves a completed micro-task HIT and releases the reward to the provider.",
       "displayName": "Approve Micro-Task HIT",
       "operations": [
         {
@@ -11,21 +11,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "deadline": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "Deadline",
           "required": true,
           "typeClasses": []
         },
@@ -109,21 +109,48 @@
             }
           }
         },
-        "isApproved": {
+        "isCompleted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsApproved",
+          "displayName": "IsCompleted",
           "required": false,
           "typeClasses": []
         },
-        "rewardYen": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "postedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PostedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "rewardAmountYen": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "RewardYen",
+          "displayName": "RewardAmountYen",
           "required": true,
           "typeClasses": []
         },
@@ -160,7 +187,7 @@
     },
     "confirm-shift-booking": {
       "apiName": "confirm-shift-booking",
-      "description": "Confirms a pending shift booking and triggers labour-law compliance verification.",
+      "description": "Marks a shift booking as confirmed and triggers a Matrix notification to the provider.",
       "displayName": "Confirm Shift Booking",
       "operations": [
         {
@@ -169,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -184,6 +220,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "endTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EndTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -264,33 +309,42 @@
           },
           "description": "",
           "displayName": "HourlyRateYen",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "isLabourLawChecked": {
+        "isConfirmed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsLabourLawChecked",
+          "displayName": "IsConfirmed",
           "required": false,
           "typeClasses": []
         },
-        "shiftDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ShiftDate",
-          "required": true,
-          "typeClasses": []
-        },
-        "status": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "startTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartTimestamp",
           "required": true,
           "typeClasses": []
         },
@@ -311,6 +365,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "venueName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VenueName",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.confirm-shift-booking",
@@ -318,7 +381,7 @@
     },
     "run-labour-law-check": {
       "apiName": "run-labour-law-check",
-      "description": "Executes a Japanese labour-law compliance check against a shift booking or micro-task.",
+      "description": "Executes a Japanese labour-law compliance evaluation against a shift booking or provider.",
       "displayName": "Run Labour Law Check",
       "operations": [
         {
@@ -327,12 +390,21 @@
         }
       ],
       "parameters": {
-        "checkTimestamp": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CheckTimestamp",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "checkType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CheckType",
           "required": true,
           "typeClasses": []
         },
@@ -434,13 +506,31 @@
           "required": true,
           "typeClasses": []
         },
-        "regulationCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegulationCode",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RunAt",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -461,13 +551,13 @@
           "required": true,
           "typeClasses": []
         },
-        "violationsCount": {
+        "violationCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "ViolationsCount",
-          "required": true,
+          "displayName": "ViolationCount",
+          "required": false,
           "typeClasses": []
         }
       },
@@ -476,7 +566,7 @@
     },
     "send-matrix-notification": {
       "apiName": "send-matrix-notification",
-      "description": "Dispatches a notification event to the relevant Matrix channel for a shift or task.",
+      "description": "Dispatches a Matrix protocol notification to a provider's room upon a marketplace event.",
       "displayName": "Send Matrix Notification",
       "operations": [
         {
@@ -485,13 +575,13 @@
         }
       ],
       "parameters": {
-        "channelId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ChannelId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -592,13 +682,40 @@
           "required": false,
           "typeClasses": []
         },
-        "messageType": {
+        "messageBody": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MessageType",
+          "displayName": "MessageBody",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "recipientRoom": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RecipientRoom",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sentAt": {
@@ -634,7 +751,7 @@
     },
     "submit-kyc-application": {
       "apiName": "submit-kyc-application",
-      "description": "Submits an E2E-encrypted KYC application for a service provider's identity verification.",
+      "description": "Creates a new E2E-encrypted KYC application record for a service provider.",
       "displayName": "Submit KYC Application",
       "operations": [
         {
@@ -643,6 +760,24 @@
         }
       ],
       "parameters": {
+        "applicantName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ApplicantName",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -668,6 +803,15 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
+          "typeClasses": []
+        },
+        "encryptedPayloadDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EncryptedPayloadDigest",
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -741,21 +885,30 @@
             }
           }
         },
-        "isEncrypted": {
+        "isApproved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsEncrypted",
-          "required": true,
+          "displayName": "IsApproved",
+          "required": false,
           "typeClasses": []
         },
-        "reviewOutcome": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewOutcome",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -793,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-hc under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "KycApplication": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -916,8 +1061,26 @@
           "cardinality": "ONE",
           "displayName": "provider",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ServiceProvider.provider-kyc-applications.KycApplication",
+          "linkTypeRid": "ri.ServiceProvider.has-kyc-application.KycApplication",
           "objectTypeApiName": "ServiceProvider",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hc-gig-marketplace-to-repository-anchor.KycApplication",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hc-gig-marketplace-to-canonical-parent.KycApplication",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -925,7 +1088,7 @@
         "aliases": [],
         "apiName": "KycApplication",
         "datasources": [],
-        "description": "An E2E-encrypted know-your-customer application submitted by a service provider.",
+        "description": "E2E-encrypted Know-Your-Customer application submitted by a service provider to onboard onto the marketplace.",
         "displayName": "KYC Application",
         "icon": {
           "color": "#2D72D2",
@@ -935,6 +1098,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "applicantName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ApplicantName",
+            "rid": "ri.KycApplication.applicantName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KycApplication.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -965,6 +1152,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.KycApplication.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "encryptedPayloadDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EncryptedPayloadDigest",
+            "rid": "ri.KycApplication.encryptedPayloadDigest",
             "status": {
               "type": "active"
             },
@@ -1007,24 +1206,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEncrypted": {
+          "isApproved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEncrypted",
-            "rid": "ri.KycApplication.isEncrypted",
+            "displayName": "IsApproved",
+            "rid": "ri.KycApplication.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewOutcome": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewOutcome",
-            "rid": "ri.KycApplication.reviewOutcome",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KycApplication.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KycApplication.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1077,7 +1288,7 @@
     "LabourLawCheck": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1090,7 +1301,7 @@
           "cardinality": "ONE",
           "displayName": "shiftBooking",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ShiftBooking.shift-labour-law-checks.LabourLawCheck",
+          "linkTypeRid": "ri.ShiftBooking.subject-of-check.LabourLawCheck",
           "objectTypeApiName": "ShiftBooking",
           "status": "ACTIVE"
         }
@@ -1099,7 +1310,7 @@
         "aliases": [],
         "apiName": "LabourLawCheck",
         "datasources": [],
-        "description": "A compliance check record verifying Japanese labour-law requirements for a shift or task.",
+        "description": "A Japanese labour-law compliance evaluation run against a service provider or shift booking.",
         "displayName": "Labour Law Check",
         "icon": {
           "color": "#2D72D2",
@@ -1109,12 +1320,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "checkTimestamp": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CheckTimestamp",
-            "rid": "ri.LabourLawCheck.checkTimestamp",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LabourLawCheck.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "checkType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CheckType",
+            "rid": "ri.LabourLawCheck.checkType",
             "status": {
               "type": "active"
             },
@@ -1193,12 +1416,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regulationCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegulationCode",
-            "rid": "ri.LabourLawCheck.regulationCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LabourLawCheck.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LabourLawCheck.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RunAt",
+            "rid": "ri.LabourLawCheck.runAt",
             "status": {
               "type": "active"
             },
@@ -1229,12 +1476,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "violationsCount": {
+          "violationCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ViolationsCount",
-            "rid": "ri.LabourLawCheck.violationsCount",
+            "displayName": "ViolationCount",
+            "rid": "ri.LabourLawCheck.violationCount",
             "status": {
               "type": "active"
             },
@@ -1251,7 +1498,7 @@
     "MatrixNotification": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1264,17 +1511,8 @@
           "cardinality": "ONE",
           "displayName": "shiftBooking",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ShiftBooking.shift-matrix-notifications.MatrixNotification",
+          "linkTypeRid": "ri.ShiftBooking.notifies-provider.MatrixNotification",
           "objectTypeApiName": "ShiftBooking",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "microTaskHit",
-          "cardinality": "ONE",
-          "displayName": "microTaskHit",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MicroTaskHit.micro-task-matrix-notifications.MatrixNotification",
-          "objectTypeApiName": "MicroTaskHit",
           "status": "ACTIVE"
         }
       ],
@@ -1282,7 +1520,7 @@
         "aliases": [],
         "apiName": "MatrixNotification",
         "datasources": [],
-        "description": "A notification event delivered via Matrix protocol to participants of a shift or task.",
+        "description": "A Matrix protocol notification dispatched to a service provider or stakeholder upon a marketplace event.",
         "displayName": "Matrix Notification",
         "icon": {
           "color": "#2D72D2",
@@ -1292,12 +1530,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "channelId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChannelId",
-            "rid": "ri.MatrixNotification.channelId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MatrixNotification.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1376,12 +1614,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "messageType": {
+          "messageBody": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MessageType",
-            "rid": "ri.MatrixNotification.messageType",
+            "displayName": "MessageBody",
+            "rid": "ri.MatrixNotification.messageBody",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MatrixNotification.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recipientRoom": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RecipientRoom",
+            "rid": "ri.MatrixNotification.recipientRoom",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MatrixNotification.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1434,7 +1708,7 @@
     "MicroTaskHit": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1443,11 +1717,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "matrixNotifications",
-          "cardinality": "MANY",
-          "displayName": "matrixNotifications",
-          "linkTypeRid": "ri.MicroTaskHit.micro-task-matrix-notifications.MatrixNotification",
-          "objectTypeApiName": "MatrixNotification",
+          "apiName": "provider",
+          "cardinality": "ONE",
+          "displayName": "provider",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ServiceProvider.completed-hit.MicroTaskHit",
+          "objectTypeApiName": "ServiceProvider",
           "status": "ACTIVE"
         }
       ],
@@ -1455,7 +1730,7 @@
         "aliases": [],
         "apiName": "MicroTaskHit",
         "datasources": [],
-        "description": "A single micro-task HIT (Human Intelligence Task) in the MTurk-style marketplace.",
+        "description": "An MTurk-style Human Intelligence Task (HIT) posted for completion by service providers.",
         "displayName": "Micro-Task HIT",
         "icon": {
           "color": "#2D72D2",
@@ -1465,24 +1740,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.MicroTaskHit.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MicroTaskHit.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deadline": {
+          "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "Deadline",
-            "rid": "ri.MicroTaskHit.deadline",
+            "displayName": "CreatedAt",
+            "rid": "ri.MicroTaskHit.createdAt",
             "status": {
               "type": "active"
             },
@@ -1537,24 +1812,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isApproved": {
+          "isCompleted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsApproved",
-            "rid": "ri.MicroTaskHit.isApproved",
+            "displayName": "IsCompleted",
+            "rid": "ri.MicroTaskHit.isCompleted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rewardYen": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MicroTaskHit.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "postedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PostedAt",
+            "rid": "ri.MicroTaskHit.postedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MicroTaskHit.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rewardAmountYen": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "RewardYen",
-            "rid": "ri.MicroTaskHit.rewardYen",
+            "displayName": "RewardAmountYen",
+            "rid": "ri.MicroTaskHit.rewardAmountYen",
             "status": {
               "type": "active"
             },
@@ -1607,7 +1918,7 @@
     "ServiceProvider": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1616,19 +1927,27 @@
       },
       "linkTypes": [
         {
+          "apiName": "kycApplications",
+          "cardinality": "MANY",
+          "displayName": "kycApplications",
+          "linkTypeRid": "ri.ServiceProvider.has-kyc-application.KycApplication",
+          "objectTypeApiName": "KycApplication",
+          "status": "ACTIVE"
+        },
+        {
           "apiName": "shiftBookings",
           "cardinality": "MANY",
           "displayName": "shiftBookings",
-          "linkTypeRid": "ri.ServiceProvider.provider-shift-bookings.ShiftBooking",
+          "linkTypeRid": "ri.ServiceProvider.booked-shift.ShiftBooking",
           "objectTypeApiName": "ShiftBooking",
           "status": "ACTIVE"
         },
         {
-          "apiName": "kycApplications",
+          "apiName": "completedHits",
           "cardinality": "MANY",
-          "displayName": "kycApplications",
-          "linkTypeRid": "ri.ServiceProvider.provider-kyc-applications.KycApplication",
-          "objectTypeApiName": "KycApplication",
+          "displayName": "completedHits",
+          "linkTypeRid": "ri.ServiceProvider.completed-hit.MicroTaskHit",
+          "objectTypeApiName": "MicroTaskHit",
           "status": "ACTIVE"
         }
       ],
@@ -1636,7 +1955,7 @@
         "aliases": [],
         "apiName": "ServiceProvider",
         "datasources": [],
-        "description": "An individual or entity offering labour services on the marketplace.",
+        "description": "Registered gig worker or micro-task executor eligible to accept shifts and HITs on the marketplace.",
         "displayName": "Service Provider",
         "icon": {
           "color": "#2D72D2",
@@ -1646,6 +1965,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ServiceProvider.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1718,36 +2049,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isVerified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.ServiceProvider.isActive",
+            "displayName": "IsVerified",
+            "rid": "ri.ServiceProvider.isVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "kycStatus": {
+          "labourLawCompliant": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "LabourLawCompliant",
+            "rid": "ri.ServiceProvider.labourLawCompliant",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "KycStatus",
-            "rid": "ri.ServiceProvider.kycStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ServiceProvider.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registrationDate": {
+          "ratingScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RatingScore",
+            "rid": "ri.ServiceProvider.ratingScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RegistrationDate",
-            "rid": "ri.ServiceProvider.registrationDate",
+            "displayName": "RegisteredAt",
+            "rid": "ri.ServiceProvider.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ServiceProvider.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1788,7 +2155,7 @@
     "ShiftBooking": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1801,7 +2168,7 @@
           "cardinality": "ONE",
           "displayName": "provider",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ServiceProvider.provider-shift-bookings.ShiftBooking",
+          "linkTypeRid": "ri.ServiceProvider.booked-shift.ShiftBooking",
           "objectTypeApiName": "ServiceProvider",
           "status": "ACTIVE"
         },
@@ -1809,15 +2176,15 @@
           "apiName": "labourLawChecks",
           "cardinality": "MANY",
           "displayName": "labourLawChecks",
-          "linkTypeRid": "ri.ShiftBooking.shift-labour-law-checks.LabourLawCheck",
+          "linkTypeRid": "ri.ShiftBooking.subject-of-check.LabourLawCheck",
           "objectTypeApiName": "LabourLawCheck",
           "status": "ACTIVE"
         },
         {
-          "apiName": "matrixNotifications",
+          "apiName": "notifications",
           "cardinality": "MANY",
-          "displayName": "matrixNotifications",
-          "linkTypeRid": "ri.ShiftBooking.shift-matrix-notifications.MatrixNotification",
+          "displayName": "notifications",
+          "linkTypeRid": "ri.ShiftBooking.notifies-provider.MatrixNotification",
           "objectTypeApiName": "MatrixNotification",
           "status": "ACTIVE"
         }
@@ -1826,7 +2193,7 @@
         "aliases": [],
         "apiName": "ShiftBooking",
         "datasources": [],
-        "description": "A booked gig shift linking a service provider to a demand-side posting, Timee-style.",
+        "description": "A Timee-style gig shift booking linking a service provider to a specific time-slot and venue.",
         "displayName": "Shift Booking",
         "icon": {
           "color": "#2D72D2",
@@ -1836,6 +2203,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShiftBooking.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1854,6 +2233,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ShiftBooking.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "endTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EndTimestamp",
+            "rid": "ri.ShiftBooking.endTimestamp",
             "status": {
               "type": "active"
             },
@@ -1908,36 +2299,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isLabourLawChecked": {
+          "isConfirmed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsLabourLawChecked",
-            "rid": "ri.ShiftBooking.isLabourLawChecked",
+            "displayName": "IsConfirmed",
+            "rid": "ri.ShiftBooking.isConfirmed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "shiftDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ShiftDate",
-            "rid": "ri.ShiftBooking.shiftDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.ShiftBooking.status",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShiftBooking.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShiftBooking.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartTimestamp",
+            "rid": "ri.ShiftBooking.startTimestamp",
             "status": {
               "type": "active"
             },
@@ -1967,6 +2370,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "venueName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VenueName",
+            "rid": "ri.ShiftBooking.venueName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ShiftBooking",
@@ -1974,54 +2389,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hcGigMarketplaceGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "hcGigMarketplaceGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.hc-gig-marketplace-to-repository-anchor.KycApplication",
+          "objectTypeApiName": "KycApplication",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "hcGigMarketplaceDomainItems",
+          "cardinality": "MANY",
+          "displayName": "hcGigMarketplaceDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.hc-gig-marketplace-to-canonical-parent.KycApplication",
+          "objectTypeApiName": "KycApplication",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiHc",
-    "description": "Ontology for a gig-shift and micro-task marketplace with Japanese labour-law compliance, KYC verification, and Matrix notification channels.",
-    "displayName": "Human Computing Gig Marketplace",
+    "description": "Ontology for a Timee-style shift-booking and MTurk-style micro-task HIT marketplace with Japanese labour-law compliance checks, Matrix notifications, and E2E-encrypted service-provider KYC.",
+    "displayName": "Human Computing Gig & Micro-Task Marketplace",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hc-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

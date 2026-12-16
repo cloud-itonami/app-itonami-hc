@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace confirmShiftBooking {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace confirmShiftBooking {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    endTimestamp: {
+      displayName: 'EndTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     entityId: {
       displayName: 'EntityId';
@@ -44,26 +56,32 @@ export namespace confirmShiftBooking {
     hourlyRateYen: {
       displayName: 'HourlyRateYen';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
     };
-    isLabourLawChecked: {
-      displayName: 'IsLabourLawChecked';
+    isConfirmed: {
+      displayName: 'IsConfirmed';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    shiftDate: {
-      displayName: 'ShiftDate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    startTimestamp: {
+      displayName: 'StartTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    status: {
-      displayName: 'Status';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,15 +95,25 @@ export namespace confirmShiftBooking {
       nullable: false;
       type: 'string';
     };
+    venueName: {
+      displayName: 'VenueName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
   };
 
   /**
-   * Confirms a pending shift booking and triggers labour-law compliance verification.
+   * Marks a shift booking as confirmed and triggers a Matrix notification to the provider.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly endTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -93,23 +121,27 @@ export namespace confirmShiftBooking {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hourlyRateYen: ActionParam.PrimitiveType<'double'>;
+    readonly hourlyRateYen?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly isLabourLawChecked?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isConfirmed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly shiftDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly startTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly venueName: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Confirms a pending shift booking and triggers labour-law compliance verification.
+     * Marks a shift booking as confirmed and triggers a Matrix notification to the provider.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: confirmShiftBooking.Params,
@@ -124,28 +156,32 @@ export namespace confirmShiftBooking {
 }
 
 /**
- * Confirms a pending shift booking and triggers labour-law compliance verification.
+ * Marks a shift booking as confirmed and triggers a Matrix notification to the provider.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"timestamp">} endTimestamp
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} hourlyRateYen
- * @param {ActionParam.PrimitiveType<"boolean">} [isLabourLawChecked]
- * @param {ActionParam.PrimitiveType<"timestamp">} shiftDate
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"double">} [hourlyRateYen]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isConfirmed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} startTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} venueName
  */
 export interface confirmShiftBooking extends ActionDefinition<confirmShiftBooking.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'confirmShiftBooking';
-    description: 'Confirms a pending shift booking and triggers labour-law compliance verification.';
+    description: 'Marks a shift booking as confirmed and triggers a Matrix notification to the provider.';
     displayName: 'Confirm Shift Booking';
     modifiedEntities: {
       ShiftBooking: {

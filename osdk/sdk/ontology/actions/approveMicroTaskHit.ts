@@ -11,14 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveMicroTaskHit {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    deadline: {
-      displayName: 'Deadline';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -47,14 +47,32 @@ export namespace approveMicroTaskHit {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    isCompleted: {
+      displayName: 'IsCompleted';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    rewardYen: {
-      displayName: 'RewardYen';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    postedAt: {
+      displayName: 'PostedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    rewardAmountYen: {
+      displayName: 'RewardAmountYen';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -80,12 +98,12 @@ export namespace approveMicroTaskHit {
   };
 
   /**
-   * Approves a submitted micro-task HIT and releases compensation to the provider.
+   * Approves a completed micro-task HIT and releases the reward to the provider.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly deadline: ActionParam.PrimitiveType<'timestamp'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -95,9 +113,15 @@ export namespace approveMicroTaskHit {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly rewardYen: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly postedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly rewardAmountYen: ActionParam.PrimitiveType<'double'>;
 
     readonly taskTitle: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +133,7 @@ export namespace approveMicroTaskHit {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Approves a submitted micro-task HIT and releases compensation to the provider.
+     * Approves a completed micro-task HIT and releases the reward to the provider.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveMicroTaskHit.Params,
@@ -124,20 +148,23 @@ export namespace approveMicroTaskHit {
 }
 
 /**
- * Approves a submitted micro-task HIT and releases compensation to the provider.
+ * Approves a completed micro-task HIT and releases the reward to the provider.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} deadline
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"double">} rewardYen
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCompleted]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} postedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} rewardAmountYen
  * @param {ActionParam.PrimitiveType<"string">} taskTitle
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +172,7 @@ export namespace approveMicroTaskHit {
 export interface approveMicroTaskHit extends ActionDefinition<approveMicroTaskHit.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveMicroTaskHit';
-    description: 'Approves a submitted micro-task HIT and releases compensation to the provider.';
+    description: 'Approves a completed micro-task HIT and releases the reward to the provider.';
     displayName: 'Approve Micro-Task HIT';
     modifiedEntities: {
       MicroTaskHit: {
